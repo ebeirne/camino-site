@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Camino: Long Island road money, not yet claimed</title>
-<meta name="description" content="Nassau and Suffolk governments hold $62.6M in state road money they have not yet claimed. Camino tracks it for contractors and plans the streets for towns.">
-<meta property="og:title" content="$62.6M in Long Island road money, not yet claimed">
-<meta property="og:description" content="Camino tracks every Nassau and Suffolk road account. For contractors and for towns.">
+<title>Camino: New York road money, not yet claimed</title>
+<meta name="description" content="$778.8M of New York State road money has not yet been claimed. Camino finds it, plans the streets and does the paperwork. For towns and for the contractors who pave them.">
+<meta property="og:title" content="$778.8M in New York road money, not yet claimed">
+<meta property="og:description" content="Camino reads the state's road ledger so towns can fix their streets and contractors know where the work is coming.">
 <style>
 :root{--bg:#050505;--fg:#f4f4f2;--mute:#8d8d93;--line:#f4f4f2;--soft:#262628;--lilac:#c8a2ff}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -15,43 +15,61 @@ body:after{content:"";position:fixed;inset:-50%;pointer-events:none;opacity:.07;
  animation:grain 1s steps(4) infinite}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
 a{color:inherit}
-.serif{font-family:"Times New Roman",Times,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.mono{font:12px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.1em}
+.serif{font-family:"Times New Roman",Times,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+/* the road: a centerline down the left edge that moves with the scroll */
+#road{position:fixed;top:0;bottom:0;left:10px;width:4px;z-index:40;pointer-events:none;
+ background:repeating-linear-gradient(to bottom,#e8c547 0 34px,transparent 34px 68px);opacity:.85}
+.page{padding-left:22px}
 .tick{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font:12px/34px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.06em}
-.tick div{display:inline-block;animation:run 90s linear infinite;padding-left:100%}
+.tick div{display:inline-block;animation:run 120s linear infinite;padding-left:100%}
 .tick span{margin-right:42px}.tick b{color:var(--lilac);font-weight:400}
 @keyframes run{to{transform:translateX(-100%)}}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line)}
 .logo{font-weight:800;letter-spacing:-.04em;font-size:22px}
 nav a{text-decoration:none;font-size:13px;margin-left:26px;text-transform:uppercase;letter-spacing:.08em}
 nav a:hover{color:var(--lilac)}
-.hero{padding:9vh 28px 6vh;border-bottom:1px solid var(--line);position:relative}
-.kicker{font:12px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
-.num{font-weight:800;letter-spacing:-.065em;line-height:.82;font-size:clamp(64px,15.5vw,250px);margin:22px 0 18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero{padding:9vh 28px 7vh;border-bottom:1px solid var(--line)}
+.num{font-weight:800;letter-spacing:-.065em;line-height:.82;font-size:clamp(44px,11.6vw,210px);margin:22px 0 18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .num .c{color:var(--lilac)}
-.hero h1{font-size:clamp(26px,3.6vw,54px);line-height:1.02;letter-spacing:-.035em;font-weight:700;max-width:1100px}
+.hero h1{font-size:clamp(26px,3.6vw,54px);line-height:1.02;letter-spacing:-.035em;font-weight:700;max-width:1150px}
 .hero h1 .serif{font-size:1.08em}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
-.facts div{padding:22px 28px;border-right:1px solid var(--line)}
-.facts div:last-child{border-right:0}
-.facts b{display:block;font-size:clamp(26px,3vw,44px);letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}
-.facts span{font:11px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.count{margin-top:24px;color:var(--mute)} .count b{color:var(--fg);font-weight:400}
+.ch{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--line)}
+.ch .lab{padding:40px 28px;border-right:1px solid var(--line)}
+.ch .lab b{display:block;font-size:64px;letter-spacing:-.06em;line-height:.9;font-weight:800;color:var(--lilac);margin-top:10px}
+.ch .body{padding:40px 28px 56px}
+.ch h2{font-size:clamp(34px,5.2vw,82px);letter-spacing:-.055em;line-height:.92;font-weight:800;max-width:1100px}
+.ch p.lede{margin-top:22px;font-size:clamp(22px,2.4vw,34px);line-height:1.15;max-width:900px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:1px solid var(--line)}
+.stats div{padding:18px 18px 0 0}
+.stats b{display:block;font-size:clamp(26px,3vw,46px);letter-spacing:-.045em;font-weight:800;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute)}
+.fail{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.fail div{padding:22px 24px 0 0;font-size:18px;line-height:1.3}
+.fail i{display:block;font-style:normal;color:var(--mute);margin-bottom:10px}
 .doors{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
 .door{padding:48px 28px 40px;border-right:1px solid var(--line);text-decoration:none;display:block;transition:background .25s,color .25s;position:relative}
 .door:last-child{border-right:0}
 .door:hover{background:var(--fg);color:var(--bg)}
 .door:hover .arrow{transform:translate(8px,-8px);color:var(--bg)}
-.door h2{font-size:clamp(36px,5.4vw,86px);letter-spacing:-.055em;line-height:.9;font-weight:800}
+.door h3{font-size:clamp(36px,5.4vw,86px);letter-spacing:-.055em;line-height:.9;font-weight:800}
 .door p{margin-top:18px;max-width:440px;font-size:17px}
 .arrow{position:absolute;top:36px;right:28px;font-size:44px;transition:transform .25s;color:var(--lilac)}
 section{border-bottom:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:56px 28px 22px;flex-wrap:wrap}
 .head h3{font-size:clamp(34px,5vw,76px);letter-spacing:-.055em;line-height:.9;font-weight:800}
-.head p{max-width:420px;color:var(--mute)}
+.head p{max-width:440px;color:var(--mute)}
+.tabs{display:flex;border-top:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;border-right:1px solid var(--line);color:var(--mute);padding:18px 28px;text-align:left;cursor:pointer;font:inherit}
+.tabs button:last-child{border-right:0}
+.tabs button b{display:block;color:inherit;font-size:clamp(22px,2.6vw,38px);letter-spacing:-.04em;font-weight:800}
+.tabs button.on{background:var(--fg);color:var(--bg)}
 .find{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.find label{font:12px/64px ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;padding:0 28px;border-right:1px solid var(--line);white-space:nowrap}
+.find label{line-height:64px;padding:0 28px;border-right:1px solid var(--line);white-space:nowrap}
 .find input{flex:1;background:none;border:0;color:var(--fg);font-size:28px;letter-spacing:-.03em;padding:0 24px;outline:none;min-width:0}
 .find input::placeholder{color:#4a4a4f}
-#hit{padding:0 28px;min-height:0;overflow:hidden;transition:all .3s}
+#hit{padding:0 28px;overflow:hidden}
 #hit.on{padding:28px;border-bottom:1px solid var(--line)}
 #hit .h1{font-size:clamp(40px,7vw,110px);font-weight:800;letter-spacing:-.06em;line-height:.9;color:var(--lilac)}
 #hit .h2{margin-top:10px;font-size:18px}
@@ -66,7 +84,7 @@ td.b{width:34%}
 tr.lock td{color:#55555a}
 tr.lock .bar{background:#38383c}
 .gate{padding:34px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--fg);color:var(--bg)}
-.gate h4{font-size:clamp(24px,3vw,42px);letter-spacing:-.04em;line-height:1;font-weight:800;max-width:720px}
+.gate h4{font-size:clamp(24px,3vw,42px);letter-spacing:-.04em;line-height:1;font-weight:800;max-width:760px}
 .btn{display:inline-block;background:var(--lilac);color:#000;text-decoration:none;font-weight:700;padding:18px 26px;font-size:16px;border:1px solid #000;white-space:nowrap}
 .btn:hover{background:#000;color:var(--lilac)}
 .btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
@@ -81,58 +99,77 @@ tr.lock .bar{background:#38383c}
 .price div:last-child{border-right:0}
 .price b{display:block;font-size:clamp(40px,4.6vw,72px);letter-spacing:-.06em;font-weight:800;line-height:1}
 .price em{display:block;margin-top:10px;font-style:normal;color:var(--mute)}
-.quote{padding:80px 28px;font-size:clamp(28px,4vw,60px);line-height:1.05;letter-spacing:-.03em;max-width:1300px}
-.cta2{padding:0 28px 56px;display:flex;gap:14px;flex-wrap:wrap}
+.cta2{padding:34px 28px 56px;display:flex;gap:14px;flex-wrap:wrap}
+.quote{padding:90px 28px;font-size:clamp(28px,4.2vw,64px);line-height:1.04;letter-spacing:-.03em;max-width:1300px}
 footer{padding:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--mute)}
-.count{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);margin-top:22px;text-transform:uppercase;letter-spacing:.08em}
-.count b{color:var(--fg);font-weight:400}
 .rise{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
 .rise.seen{opacity:1;transform:none}
-@media(max-width:820px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.doors,.steps,.price{grid-template-columns:1fr}.door,.steps div,.price div{border-right:0;border-bottom:1px solid var(--line)}
-nav a:not(.k){display:none}td,th{padding:10px 14px}td.b{display:none}.find label{display:none}.num{font-size:17vw}}
+@media(max-width:820px){.ch{grid-template-columns:1fr}.ch .lab{border-right:0;border-bottom:1px solid var(--line);padding:22px 28px}.ch .lab b{font-size:40px}
+.stats{grid-template-columns:1fr 1fr}.fail,.doors,.steps,.price{grid-template-columns:1fr}.door,.steps div,.price div{border-right:0;border-bottom:1px solid var(--line)}
+nav a:not(.k){display:none}td,th{padding:10px 14px}td.b{display:none}.find label{display:none}.num{font-size:11.2vw}#road{left:4px;width:3px}.page{padding-left:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bar{transform:scaleX(1)}.rise{opacity:1;transform:none}}
 </style></head>
 <body>
+<div id="road" aria-hidden="true"></div>
+<div class="page">
 <div class="tick" aria-hidden="true"><div id="tick"></div></div>
 <header><div class="logo">camino</div>
-<nav><a href="#ledger">The ledger</a><a href="#contractors">Contractors</a><a href="#towns">Towns</a><a class="k" href="tel:+15166478298">516-647-8298</a></nav></header>
+<nav><a href="#story">The story</a><a href="#ledger">The ledger</a><a href="#contractors">Contractors</a><a href="#towns">Towns</a><a class="k" href="tel:+15166478298">516-647-8298</a></nav></header>
 
 <div class="hero">
- <div class="kicker">Nassau + Suffolk / NYSDOT CHIPS / 2026-27</div>
+ <div class="mono" style="color:var(--mute)">New York State / NYSDOT CHIPS / 2026-27</div>
  <div class="num" id="big">$0</div>
- <h1>of state road money sits in Long Island accounts, <span class="serif">not yet claimed.</span> We know where every dollar is.</h1>
- <div class="count">Claim deadline in <b id="cd">--</b></div>
+ <h1>of road money New York has already given its towns, villages and cities <span class="serif">has not been claimed.</span> We know where every dollar is.</h1>
+ <div class="count mono">Next claim deadline in <b id="cd">--</b></div>
 </div>
 
-<div class="facts">
- <div><b>108</b><span>governments tracked</span></div>
- <div><b>$33.8M</b><span>carried over from earlier years</span></div>
- <div><b>$34.1M</b><span>held by the top eight</span></div>
- <div><b>Feb 10</b><span>next CHIPS claim deadline</span></div>
+<div id="story">
+<div class="ch rise"><div class="lab mono">Chapter<b>I.</b></div><div class="body">
+ <div class="mono" style="color:var(--mute)">The money</div>
+ <h2>Every year, Albany sends every town, village and city money for its roads.</h2>
+ <p class="lede serif">Most of them never spend all of it. It rolls over, year after year, waiting for work and paperwork.</p>
+ <div class="stats"><div><b>$778.8M</b><span>not yet claimed, statewide</span></div><div><b>1,411</b><span>governments holding a balance</span></div><div><b>$320.3M</b><span>in New York City alone</span></div><div><b>Feb 10</b><span>next claim deadline</span></div></div>
+</div></div>
+
+<div class="ch rise"><div class="lab mono">Chapter<b>II.</b></div><div class="body">
+ <div class="mono" style="color:var(--mute)">The roads</div>
+ <h2>Meanwhile the potholes stay.</h2>
+ <p class="lede serif">Not because anyone is careless. Because a village of four thousand people has no engineer.</p>
+ <div class="fail"><div><i>01</i>The street list lives in the superintendent's head, not in a plan.</div><div><i>02</i>The claim forms wait for someone with a free afternoon.</div><div><i>03</i>The contractors who could do the work never hear the money is there.</div></div>
+</div></div>
+
+<div class="ch rise"><div class="lab mono">Chapter<b>III.</b></div><div class="body">
+ <div class="mono" style="color:var(--mute)">The work</div>
+ <h2>Camino reads the state's own ledger and turns it into paved streets.</h2>
+ <p class="lede serif">For towns: a five-year plan from a phone-camera drive, and the claims filed. For contractors: a map of where the work is coming, before the bids go out.</p>
+</div></div>
 </div>
 
 <div class="doors">
- <a class="door" href="#contractors"><span class="arrow">&#8599;</span><h2>I pave<br>roads.</h2><p>See which towns and villages are holding money that has to go to road work, before the bids go out.</p></a>
- <a class="door" href="#towns"><span class="arrow">&#8599;</span><h2>I run a<br>village.</h2><p>Get a five-year street plan that fits the money you actually have, and the state paperwork done.</p></a>
+ <a class="door" href="#contractors"><span class="arrow">&#8599;</span><h3>I pave<br>roads.</h3><p>See which governments are holding money that has to go to road work, ranked, every month.</p></a>
+ <a class="door" href="#towns"><span class="arrow">&#8599;</span><h3>I run a<br>village.</h3><p>Get a five-year street plan that fits the money you actually have, and the state paperwork done.</p></a>
 </div>
 
 <section id="ledger">
- <div class="head"><h3>The ledger.</h3><p>Every Nassau and Suffolk government with CHIPS money not yet claimed, ranked. Source: NYSDOT CHIPS balances. Updated monthly.</p></div>
- <div class="find"><label for="q">Find a government</label><input id="q" placeholder="Type a town or village" autocomplete="off"></div>
+ <div class="head"><h3>The ledger.</h3><p>Every government with CHIPS money not yet claimed, ranked by how much. Source: NYSDOT CHIPS balances. Updated monthly.</p></div>
+ <div class="tabs" role="tablist">
+  <button class="on" data-r="li" role="tab"><span class="mono">Nassau + Suffolk</span><b>Long Island $62.6M</b></button>
+  <button data-r="metro" role="tab"><span class="mono">NYC, Westchester, Rockland, Putnam, Orange, Dutchess</span><b>NYC metro $388.1M</b></button>
+ </div>
+ <div class="find"><label class="mono" for="q">Find a government</label><input id="q" placeholder="Type a town, village or city" autocomplete="off"></div>
  <div id="hit"></div>
  <table><thead><tr><th>#</th><th>Government</th><th class="b"></th><th class="r">Not yet claimed</th><th class="r">Carried over</th></tr></thead><tbody id="rows"></tbody></table>
- <div class="gate"><h4>100 more governments, $28.5M, in the full report.</h4><a class="btn" href="https://buy.stripe.com/4gM5kF8Y69Sp4SH8IR4Rq0l">Get the full ledger, $149/mo</a></div>
+ <div class="gate"><h4 id="gate">--</h4><a class="btn" id="gatebtn" href="#">Get the full ledger, $149/mo</a></div>
 </section>
 
 <section id="contractors">
- <div class="head"><h3>For contractors.</h3><p>Money a town has not claimed has to go to eligible road work and then be claimed. The towns holding the most are the likeliest to put resurfacing, milling and drainage out to bid.</p></div>
+ <div class="head"><h3>For contractors.</h3><p>Money a government has not claimed has to go to eligible road work and then be claimed. The ones holding the most are the likeliest to put resurfacing, milling and drainage out to bid.</p></div>
  <div class="steps">
-  <div><i>01</i><b>The full ledger.</b><span>All 108 governments, ranked by money not yet claimed, with carried-over balances and this year's aid.</span></div>
+  <div><i>01</i><b>The full ledger.</b><span>Every government in your region, ranked by money not yet claimed, with carried-over balances.</span></div>
   <div><i>02</i><b>Every month.</b><span>A fresh copy in your inbox as claims are filed and balances move, so you know who is still sitting on money.</span></div>
-  <div><i>03</i><b>Cancel any time.</b><span>$149 a month by card. No contract, no call needed. Less than one estimate's worth of your time.</span></div>
+  <div><i>03</i><b>Cancel any time.</b><span>$149 a month by card. No contract. Less than one estimate's worth of your time.</span></div>
  </div>
- <div class="cta2" style="padding-top:34px"><a class="btn" href="https://buy.stripe.com/4gM5kF8Y69Sp4SH8IR4Rq0l">Subscribe, $149/mo</a><a class="btn ghost" href="li-road-money-sample.pdf">Free sample page</a></div>
+ <div class="cta2"><a class="btn" href="https://buy.stripe.com/4gM5kF8Y69Sp4SH8IR4Rq0l">Long Island, $149/mo</a><a class="btn" href="https://buy.stripe.com/7sY6oJ0rA5C9gBp7EN4Rq0m">NYC metro, $149/mo</a><a class="btn ghost" href="li-road-money-sample.pdf">Free LI sample</a><a class="btn ghost" href="metro-road-money-sample.pdf">Free NYC metro sample</a></div>
 </section>
 
 <section id="towns">
@@ -142,41 +179,53 @@ nav a:not(.k){display:none}td,th{padding:10px 14px}td.b{display:none}.find label
   <div><b>$2,500</b><em>Village pilot: every street rated, a five-year plan and the claim paperwork.</em></div>
   <div><b>$4,500</b><em>Town pilot, up to 60 miles of road. Never more than $9,000. Below every bid threshold.</em></div>
  </div>
- <div class="cta2" style="padding-top:34px"><a class="btn" href="tel:+15166478298">Call or text 516-647-8298</a><a class="btn ghost" href="sms:+15166478298?&body=Free%20road%20plan%20for%20">Text for a free plan</a></div>
+ <div class="cta2"><a class="btn" href="tel:+15166478298">Call or text 516-647-8298</a><a class="btn ghost" href="sms:+15166478298?&body=Free%20road%20plan%20for%20">Text for a free plan</a></div>
 </section>
 
-<div class="quote rise">Road money is not lost when it is not claimed. <span class="serif">It is waiting for someone to do the work and the paperwork.</span></div>
+<div class="quote rise">Road money is not lost when it is not claimed. <span class="serif">It is waiting for someone to do the work, and the paperwork.</span></div>
 
 <footer><span>Camino, Long Island. A business of LIANS AI, CORP., 1178 Broadway, 3rd Floor #1379, New York, NY 10001.</span><span>Figures: NYSDOT CHIPS balances. "Not yet claimed" means money waiting on eligible work, not money lost.</span></footer>
+</div>
 
 <script>
-const D=[["Town of Brookhaven", 7638427, 2501706, 6449830], ["Town of Islip", 7018293, 5863377, 3802303], ["Town of Oyster Bay", 5989319, 3848556, 2959106], ["Village of Freeport", 4011557, 3191698, 819859], ["Town of Huntington", 2881928, 30990, 3027084], ["Village of Amityville", 2251526, 1968472, 283055], ["Town of Babylon", 2166929, 36506, 2130423], ["Town of Smithtown", 2138972, 1143901, 1656757], ["Town of Southampton", 1500000, 0, 0], ["Town of North Hempstead", 1500000, 0, 0], ["Village of Westbury", 1250000, 0, 0], ["Village of Hempstead", 1250000, 0, 0], ["Village of Lindenhurst", 1000000, 0, 0], ["Village of Babylon", 1000000, 0, 0], ["Village of East Hills", 750000, 0, 0], ["Village of East Rockaway", 750000, 0, 0], ["Town of Southold", 750000, 0, 0], ["Town of Riverhead", 750000, 0, 0], ["Village of Garden City", 750000, 0, 0], ["Village of Patchogue", 750000, 0, 0], ["City of Long Beach", 500000, 0, 0], ["Village of East Hampton", 500000, 0, 0], ["Village of Cedarhurst", 500000, 0, 0], ["Village of Williston Park", 500000, 0, 0], ["Village of Westhampton Beach", 500000, 0, 0], ["Village of Northport", 500000, 0, 0], ["Village of Port Jefferson", 500000, 0, 0], ["Village of Flower Hill", 500000, 0, 0], ["Village of Lake Success", 500000, 0, 0], ["Village of Lake Grove", 500000, 0, 0], ["Village of Great Neck", 500000, 0, 0], ["Village of East Williston", 500000, 0, 0], ["Village of Island Park", 250000, 0, 0], ["Village of Greenport", 250000, 0, 0], ["Village of Mineola", 250000, 0, 0], ["Village of Kensington", 250000, 0, 0], ["Village of Malverne", 250000, 0, 0], ["Village of Floral Park", 250000, 0, 0], ["Village of Farmingdale", 250000, 0, 0], ["Village of Nissequogue", 250000, 0, 0], ["Village of Hewlett Harbor", 250000, 0, 0], ["Village of Lattingtown", 250000, 0, 0], ["Village of Upper Brookville", 250000, 0, 0], ["Village of Kings Point", 250000, 0, 0], ["Town of Greenport", 250000, 0, 0], ["Village of Quogue", 250000, 0, 0], ["Village of Sag Harbor", 250000, 0, 0], ["Town of Shelter Island", 250000, 0, 0], ["Village of Brightwaters", 250000, 0, 0], ["Village of Brookville", 250000, 0, 0], ["Village of Old Field", 250000, 0, 0], ["Village of North Haven", 250000, 0, 0], ["Village of Valley Stream", 250000, 0, 0], ["Village of Head of the Harbor", 250000, 0, 0], ["Village of Munsey Park", 250000, 0, 0], ["Town of Lawrence", 250000, 0, 0], ["Village of Old Brookville", 250000, 0, 0], ["Village of Stewart Manor", 250000, 0, 0], ["Town of East Hampton", 250000, 0, 0], ["Village of Roslyn Estates", 250000, 0, 0], ["Village of Sea Cliff", 250000, 0, 0], ["Village of Mill Neck", 250000, 0, 0], ["Village of Old Westbury", 250000, 0, 0], ["Village of Plandome", 250000, 0, 0], ["Village of Bellport", 250000, 0, 0], ["Village of Muttontown", 250000, 0, 0], ["Village of Massapequa Park", 250000, 0, 0], ["Village of Baxter Estates", 250000, 0, 0], ["Village of Plandome Heights", 250000, 0, 0], ["Village of Oyster Bay Cove", 250000, 0, 0], ["Village of Southampton", 250000, 0, 0], ["Village of Rockville Centre", 250000, 0, 0], ["Village of Woodsburgh", 250000, 0, 0], ["Village of South Floral Park", 50000, 0, 0], ["Village of Lloyd Harbor", 50000, 0, 0], ["Village of Islandia", 50000, 0, 0], ["Village of Laurel Hollow", 50000, 0, 0], ["Village of Asharoken", 50000, 0, 0], ["Village of Belle Terre", 50000, 0, 0], ["Village of Plandome Manor", 50000, 0, 0], ["Village of Bayville", 50000, 0, 0], ["Village of Centre Island", 50000, 0, 0], ["Village of Roslyn", 50000, 0, 0], ["Village of Atlantic Beach", 50000, 0, 0], ["Village of Huntington Bay", 50000, 0, 0], ["Village of Poquott", 50000, 0, 0], ["Village of Manorhaven", 50000, 0, 0], ["Village of Sagaponack", 50000, 0, 0], ["Village of Thomaston", 50000, 0, 0], ["Village of Bellerose", 50000, 0, 0], ["Village of Hewlett Neck", 50000, 0, 0], ["Village of Matinecock", 50000, 0, 0], ["Village of Roslyn Harbor", 50000, 0, 0], ["Village of Lynbrook", 50000, 0, 0], ["Village of Cove Neck", 50000, 0, 0], ["Village of Russell Gardens", 50000, 0, 0], ["Village of Sands Point", 50000, 0, 0], ["Village of West Hampton Dunes", 50000, 0, 0], ["Village of Dering Harbor", 50000, 0, 0], ["Town of Hempstead", 50000, 0, 0], ["Village of Great Neck Estates", 50000, 0, 0], ["Village of Great Neck Plaza", 50000, 0, 0], ["Village of Hewlett Bay Park", 50000, 0, 0], ["Village of Lawrence", 50000, 0, 0], ["Village of New Hyde Park", 50000, 0, 0], ["Village of Saddle Rock", 50000, 0, 0], ["City of Glen Cove", 50000, 0, 0], ["Village of Shoreham", 50000, 0, 0]],TOP=8,TOTAL=62616741;
+const R={"li": {"label": "Long Island", "data": [["Town of Brookhaven", 7638427, 2501706], ["Town of Islip", 7018293, 5863377], ["Town of Oyster Bay", 5989319, 3848556], ["Village of Freeport", 4011557, 3191698], ["Town of Huntington", 2881928, 30990], ["Village of Amityville", 2251526, 1968472], ["Town of Babylon", 2166929, 36506], ["Town of Smithtown", 2138972, 1143901], ["Town of Southampton", 1500000, 0], ["Town of North Hempstead", 1500000, 0], ["Village of Westbury", 1250000, 0], ["Village of Hempstead", 1250000, 0], ["Village of Lindenhurst", 1000000, 0], ["Village of Babylon", 1000000, 0], ["Village of East Hills", 750000, 0], ["Village of East Rockaway", 750000, 0], ["Town of Southold", 750000, 0], ["Town of Riverhead", 750000, 0], ["Village of Garden City", 750000, 0], ["Village of Patchogue", 750000, 0], ["City of Long Beach", 500000, 0], ["Village of East Hampton", 500000, 0], ["Village of Cedarhurst", 500000, 0], ["Village of Williston Park", 500000, 0], ["Village of Westhampton Beach", 500000, 0], ["Village of Northport", 500000, 0], ["Village of Port Jefferson", 500000, 0], ["Village of Flower Hill", 500000, 0], ["Village of Lake Success", 500000, 0], ["Village of Lake Grove", 500000, 0], ["Village of Great Neck", 500000, 0], ["Village of East Williston", 500000, 0], ["Village of Island Park", 250000, 0], ["Village of Greenport", 250000, 0], ["Village of Mineola", 250000, 0], ["Village of Kensington", 250000, 0], ["Village of Malverne", 250000, 0], ["Village of Floral Park", 250000, 0], ["Village of Farmingdale", 250000, 0], ["Village of Nissequogue", 250000, 0], ["Village of Hewlett Harbor", 250000, 0], ["Village of Lattingtown", 250000, 0], ["Village of Upper Brookville", 250000, 0], ["Village of Kings Point", 250000, 0], ["Town of Greenport", 250000, 0], ["Village of Quogue", 250000, 0], ["Village of Sag Harbor", 250000, 0], ["Town of Shelter Island", 250000, 0], ["Village of Brightwaters", 250000, 0], ["Village of Brookville", 250000, 0], ["Village of Old Field", 250000, 0], ["Village of North Haven", 250000, 0], ["Village of Valley Stream", 250000, 0], ["Village of Head of the Harbor", 250000, 0], ["Village of Munsey Park", 250000, 0], ["Town of Lawrence", 250000, 0], ["Village of Old Brookville", 250000, 0], ["Village of Stewart Manor", 250000, 0], ["Town of East Hampton", 250000, 0], ["Village of Roslyn Estates", 250000, 0], ["Village of Sea Cliff", 250000, 0], ["Village of Mill Neck", 250000, 0], ["Village of Old Westbury", 250000, 0], ["Village of Plandome", 250000, 0], ["Village of Bellport", 250000, 0], ["Village of Muttontown", 250000, 0], ["Village of Massapequa Park", 250000, 0], ["Village of Baxter Estates", 250000, 0], ["Village of Plandome Heights", 250000, 0], ["Village of Oyster Bay Cove", 250000, 0], ["Village of Southampton", 250000, 0], ["Village of Rockville Centre", 250000, 0], ["Village of Woodsburgh", 250000, 0], ["Village of South Floral Park", 50000, 0], ["Village of Lloyd Harbor", 50000, 0], ["Village of Islandia", 50000, 0], ["Village of Laurel Hollow", 50000, 0], ["Village of Asharoken", 50000, 0], ["Village of Belle Terre", 50000, 0], ["Village of Plandome Manor", 50000, 0], ["Village of Bayville", 50000, 0], ["Village of Centre Island", 50000, 0], ["Village of Roslyn", 50000, 0], ["Village of Atlantic Beach", 50000, 0], ["Village of Huntington Bay", 50000, 0], ["Village of Poquott", 50000, 0], ["Village of Manorhaven", 50000, 0], ["Village of Sagaponack", 50000, 0], ["Village of Thomaston", 50000, 0], ["Village of Bellerose", 50000, 0], ["Village of Hewlett Neck", 50000, 0], ["Village of Matinecock", 50000, 0], ["Village of Roslyn Harbor", 50000, 0], ["Village of Lynbrook", 50000, 0], ["Village of Cove Neck", 50000, 0], ["Village of Russell Gardens", 50000, 0], ["Village of Sands Point", 50000, 0], ["Village of West Hampton Dunes", 50000, 0], ["Village of Dering Harbor", 50000, 0], ["Town of Hempstead", 50000, 0], ["Village of Great Neck Estates", 50000, 0], ["Village of Great Neck Plaza", 50000, 0], ["Village of Hewlett Bay Park", 50000, 0], ["Village of Lawrence", 50000, 0], ["Village of New Hyde Park", 50000, 0], ["Village of Saddle Rock", 50000, 0], ["City of Glen Cove", 50000, 0], ["Village of Shoreham", 50000, 0]], "n": 108, "rest": 28519790, "pay": "https://buy.stripe.com/4gM5kF8Y69Sp4SH8IR4Rq0l"}, "metro": {"label": "NYC metro", "data": [["City of New York", 320264695, 244953624], ["City of Yonkers", 10933359, 7991860], ["City of New Rochelle", 6323173, 4604229], ["Town of Orangetown", 3823713, 3253433], ["City of Middletown", 2351600, 1607228], ["City of Newburgh", 2345933, 1771198], ["City of Poughkeepsie", 1942970, 1397789], ["Village of Ossining", 1606302, 1244105], ["Town of Poughkeepsie", 1500000, 0], ["City of White Plains", 1250000, 0], ["Village of Mamaroneck", 1250000, 0], ["Village of Port Chester", 1000000, 0], ["Town of Greenburgh", 1000000, 0], ["Village of Briarcliff Manor", 1000000, 0], ["Town of Clarkstown", 1000000, 0], ["Town of Washington", 750000, 0], ["Village of Larchmont", 750000, 0], ["City of Port Jervis", 750000, 0], ["Town of Harrison", 750000, 0], ["Village of Scarsdale", 750000, 0], ["City of Beacon", 750000, 0], ["Town of Stanford", 750000, 0], ["Town of Carmel", 500000, 0], ["Town of Warwick", 500000, 0], ["City of Rye", 500000, 0], ["Town of Cortlandt", 500000, 0], ["City of Mount Vernon", 500000, 0], ["Town of Newburgh", 500000, 0], ["Village of Cornwall-on-Hudson", 500000, 0], ["City of Peekskill", 500000, 0], ["Town of Lagrange", 500000, 0], ["Town of Bedford", 500000, 0], ["Town of Pine Plains", 500000, 0], ["Village of Cold Spring", 500000, 0], ["Village of Goshen", 500000, 0], ["Town of New Castle", 500000, 0], ["Town of Mount Pleasant", 500000, 0], ["Town of Somers", 500000, 0], ["Town of North Castle", 500000, 0], ["Town of Kent", 500000, 0], ["Village of Spring Valley", 500000, 0], ["Town of Putnam Valley", 250000, 0], ["Village of Sleepy Hollow", 250000, 0], ["Village of Airmont", 250000, 0], ["Town of Hyde Park", 250000, 0], ["Village of Chester", 250000, 0], ["Town of Northeast", 250000, 0], ["Village of Sloatsburg", 250000, 0], ["Town of Red Hook", 250000, 0], ["Village of Wappingers Falls", 250000, 0], ["Town of Southeast", 250000, 0], ["Town of Deerpark", 250000, 0], ["Town of Ramapo", 250000, 0], ["Town of Clinton", 250000, 0], ["Village of Montgomery", 250000, 0], ["Town of Patterson", 250000, 0], ["Town of Lewisboro", 250000, 0], ["Town of New Windsor", 250000, 0], ["Town of Goshen", 250000, 0], ["Village of Ardsley", 250000, 0], ["Village of Croton on Hudson", 250000, 0], ["Town of Rhinebeck", 250000, 0], ["Village of Haverstraw", 250000, 0], ["Town of Pleasant Valley", 250000, 0], ["Town of Montgomery", 250000, 0], ["Village of Hastings on Hudson", 250000, 0], ["Village of Tarrytown", 250000, 0], ["Town of Philipstown", 250000, 0], ["Town of Pound Ridge", 250000, 0], ["Town of Dover", 250000, 0], ["Village of West Haverstraw", 250000, 0], ["Town of Beekman", 250000, 0], ["Town of Eastchester", 250000, 0], ["Town of Milan", 250000, 0], ["Village of Pawling", 250000, 0], ["Town of Pawling", 250000, 0], ["Village of Greenwood Lake", 250000, 0], ["Village of Florida", 250000, 0], ["Town of Blooming Grove", 250000, 0], ["Village of Suffern", 250000, 0], ["Village of Bronxville", 250000, 0], ["Village of Dobbs Ferry", 250000, 0], ["Village of Brewster", 250000, 0], ["Town of Monroe", 250000, 0], ["Village of Irvington", 250000, 0], ["Village of Pelham", 250000, 0], ["Town of Union Vale", 250000, 0], ["Town of Greenville", 250000, 0], ["Town of North Salem", 250000, 0], ["Village of Pleasantville", 250000, 0], ["Village of Warwick", 250000, 0], ["Town of Highlands", 250000, 0], ["Village of Pomona", 250000, 0], ["Village of Woodbury", 250000, 0], ["Town of Hamptonburgh", 250000, 0], ["Town of Mount Hope", 250000, 0], ["Village of Chestnut Ridge", 250000, 0], ["Town of Cornwall", 250000, 0], ["Village of South Blooming Grove", 250000, 0], ["Town of Mamaroneck", 250000, 0], ["Town of Chester", 250000, 0], ["Village of Grand View /Hudson", 250000, 0], ["Village of Walden", 250000, 0], ["Village of Tivoli", 250000, 0], ["Village of Otisville", 50000, 0], ["Village of Tuckahoe", 50000, 0], ["Town of Stony Point", 50000, 0], ["Village of Rye Brook", 50000, 0], ["Village of Rhinebeck", 50000, 0], ["Village of Millerton", 50000, 0], ["Village of Maybrook", 50000, 0], ["Village of Nelsonville", 50000, 0], ["Village of Wesley Hills", 50000, 0], ["Town of Tuxedo", 50000, 0], ["Town of Ossining", 50000, 0], ["Village of Red Hook", 50000, 0], ["Village of Upper Nyack", 50000, 0], ["Village of New Square", 50000, 0], ["Town of Haverstraw", 50000, 0], ["Village of Millbrook", 50000, 0], ["Village of Unionville", 50000, 0], ["Village of Montebello", 50000, 0], ["Town of Amenia", 50000, 0], ["Village of Hillburn", 50000, 0], ["Town of Crawford", 50000, 0], ["Village of Piermont", 50000, 0], ["Village of Harriman", 50000, 0], ["Village of Fishkill", 50000, 0], ["Village of Pelham Manor", 50000, 0], ["Village of Kaser", 50000, 0], ["Town of Minisink", 50000, 0], ["Village of Washingtonville", 50000, 0], ["Town of Yorktown", 50000, 0]], "n": 133, "rest": 38526712, "pay": "https://buy.stripe.com/7sY6oJ0rA5C9gBp7EN4Rq0m"}},TOP=8,STOTAL=778809154;
 const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
 const short=n=>n>=1e6?"$"+(n/1e6).toFixed(1)+"M":"$"+Math.round(n/1e3)+"K";
-// ticker
-const t=D.slice(0,30).map(d=>`<span>${d[0]} <b>${short(d[1])}</b></span>`).join("");
+const all=[...R.li.data.slice(0,TOP),...R.metro.data.slice(0,TOP)].sort((a,b)=>b[1]-a[1]);
+const t=all.map(d=>`<span>${d[0]} <b>${short(d[1])}</b></span>`).join("");
 document.getElementById("tick").innerHTML=t+t;
 // count-up
-const big=document.getElementById("big"),t0=performance.now(),dur=2200;
+const big=document.getElementById("big"),t0=performance.now(),dur=2600;
 (function step(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);
- big.innerHTML=fmt(TOTAL*e).replace(/,/g,'<span class="c">,</span>');if(p<1)requestAnimationFrame(step)})(t0);
-// countdown to Feb 10 2027
-function cd(){const ms=new Date("2027-02-10T17:00:00-05:00")-new Date();const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
- document.getElementById("cd").textContent=ms>0?`${d}d ${h}h ${m}m ${s}s`:"passed";}
+ big.innerHTML=fmt(STOTAL*e).replace(/,/g,'<span class="c">,</span>');if(p<1)requestAnimationFrame(step)})(t0);
+// countdown
+function cd(){const ms=new Date("2027-02-10T17:00:00-05:00")-new Date();const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),mi=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+ document.getElementById("cd").textContent=ms>0?`${d}d ${h}h ${mi}m ${s}s`:"passed";}
 cd();setInterval(cd,1000);
+// the road moves with the scroll
+const road=document.getElementById("road");
+addEventListener("scroll",()=>{road.style.backgroundPosition=`0 ${-scrollY*0.6}px`},{passive:true});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rise").forEach(el=>io.observe(el));
 // ledger
-const max=D[0][1],tb=document.getElementById("rows");
-tb.innerHTML=D.map((d,i)=>{const lock=i>=TOP;return `<tr class="${lock?'lock':''}"><td class="i">${String(i+1).padStart(3,"0")}</td><td>${lock?"Subscribers only":d[0]}</td><td class="b"><div class="bar" style="width:${(d[1]/max*100).toFixed(1)}%"></div></td><td class="r">${lock?"$&#9608;&#9608;&#9608;,&#9608;&#9608;&#9608;":fmt(d[1])}</td><td class="r">${lock?"":fmt(d[2])}</td></tr>`}).slice(0,24).join("");
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("seen");io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll("tbody tr,.rise").forEach(el=>io.observe(el));
-// search
+let cur="li";
+function draw(){const g=R[cur],D=g.data,max=D[0][1];
+ document.getElementById("rows").innerHTML=D.slice(0,24).map((d,i)=>{const lock=i>=TOP;return `<tr class="${lock?'lock':''}"><td class="i">${String(i+1).padStart(3,"0")}</td><td>${lock?"Subscribers only":d[0]}</td><td class="b"><div class="bar" style="width:${Math.max(.5,d[1]/max*100).toFixed(1)}%"></div></td><td class="r">${lock?"$&#9608;&#9608;&#9608;,&#9608;&#9608;&#9608;":fmt(d[1])}</td><td class="r">${lock?"":fmt(d[2])}</td></tr>`}).join("");
+ document.getElementById("gate").textContent=`${g.n-TOP} more ${g.label} governments, ${short(g.rest)}, in the full report.`;
+ document.getElementById("gatebtn").href=g.pay;
+ document.querySelectorAll("#rows tr").forEach(el=>io.observe(el));}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{cur=b.dataset.r;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+draw();
+// search across both regions
 const q=document.getElementById("q"),hit=document.getElementById("hit");
 q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();if(v.length<3){hit.className="";hit.innerHTML="";return}
- const i=D.findIndex(d=>d[0].toLowerCase().replace(/^(town|village|city) of /,"").startsWith(v)||d[0].toLowerCase().includes(v));
- if(i<0){hit.className="on";hit.innerHTML=`<div class="h2">No CHIPS balance found for "${q.value.replace(/[<>&]/g,"")}". It may be fully claimed, or spelled differently.</div>`;return}
- const d=D[i];hit.className="on";
- hit.innerHTML=i<TOP?`<div class="h1">${fmt(d[1])}</div><div class="h2">${d[0]}, rank ${i+1} of ${D.length}. ${fmt(d[2])} carried over from earlier years.</div>`
- :`<div class="h1">Rank ${i+1} of ${D.length}</div><div class="h2">${d[0]} is in the ledger. The exact balance is in the full report. <a href="https://buy.stripe.com/4gM5kF8Y69Sp4SH8IR4Rq0l" style="color:var(--lilac)">Get it for $149/mo</a> or <a href="tel:+15166478298" style="color:var(--lilac)">call 516-647-8298</a> if this is your own government.</div>`});
+ let f=null;for(const k of ["li","metro"]){const D=R[k].data;const i=D.findIndex(d=>d[0].toLowerCase().replace(/^(town|village|city) of /,"").startsWith(v));if(i>=0){f=[k,i];break}}
+ if(!f)for(const k of ["li","metro"]){const i=R[k].data.findIndex(d=>d[0].toLowerCase().includes(v));if(i>=0){f=[k,i];break}}
+ hit.className="on";
+ if(!f){hit.innerHTML=`<div class="h2">No balance found for "${q.value.replace(/[<>&]/g,"")}" in Long Island or the NYC metro yet. It may be fully claimed, or outside our regions. Call ${"516-647-8298"} and we will look it up.</div>`;return}
+ const [k,i]=f,g=R[k],d=g.data[i];
+ hit.innerHTML=i<TOP?`<div class="h1">${fmt(d[1])}</div><div class="h2">${d[0]}, rank ${i+1} of ${g.n} in the ${g.label} ledger. ${fmt(d[2])} carried over from earlier years.</div>`
+ :`<div class="h1">Rank ${i+1} of ${g.n}</div><div class="h2">${d[0]} is in the ${g.label} ledger. The exact balance is in the full report. <a href="${g.pay}" style="color:var(--lilac)">Get it for $149/mo</a>, or <a href="tel:+15166478298" style="color:var(--lilac)">call 516-647-8298</a> if this is your own government.</div>`});
 </script>
 </body></html>
